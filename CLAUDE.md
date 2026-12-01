@@ -69,12 +69,13 @@ that are each 90% right only succeed together 59% of the time, so anything repea
 | Creating or editing anything in Notion | **notion-page** |
 | Putting a document in Google Drive, or finding one there | **google-drive** |
 | Picking or building my first real workflow | **first-win** |
+| Checking that everything is set up and connected | **setup-check** |
 
 ## File structure
 
 ```
 workflows/    instructions for each job (first_wins/ holds ready-made starters)
-tools/        scripts that do the work
+tools/        scripts that do the work (setup_check.py: is everything working)
 knowledge/    notes about me and my work that Claude should remember
 .claude/      settings and skills
 .tmp/         scratch files, never committed
