@@ -6,7 +6,7 @@
 # Any time after (checks everything again, fixes what's missing):
 #   bash ~/yourname-os/setup.sh
 #
-# It checks, in order: macOS, Homebrew, GitHub's tool (gh), your GitHub sign-in, your git name,
+# It checks, in order: macOS, GitHub's tool (gh, via Homebrew if missing), git, your GitHub sign-in, your git name,
 # your private folder (~/yourname-os, made from the starter), your .env file, Python, the Claude app.
 # Safe to re-run: anything already done is skipped. It never prints a password or token.
 # Written for macOS's built-in bash 3.2.
@@ -41,34 +41,37 @@ NAME="${NAME%-os}"
 REPO="${NAME}-os"
 DIR="$HOME/$REPO"
 
-# ── 2 · Homebrew ─────────────────────────────────────────────
-step "2 · Homebrew (installs the other tools)"
-BREW=""
-for b in /opt/homebrew/bin/brew /usr/local/bin/brew; do [ -x "$b" ] && BREW="$b" && break; done
-if [ -z "$BREW" ]; then
-  note "Installing Homebrew. It asks for your Mac login password: type it and press Return."
-  note "Nothing shows while you type the password. That's normal."
-  /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)" </dev/tty
-  for b in /opt/homebrew/bin/brew /usr/local/bin/brew; do [ -x "$b" ] && BREW="$b" && break; done
-  [ -n "$BREW" ] || stop "Homebrew didn't finish installing." "Scroll up for the red error. Most often: the password was wrong, or the Mac needs an update (Apple menu → System Settings → General → Software Update)."
-fi
-eval "$("$BREW" shellenv)"
-LINE="eval \"\$($BREW shellenv)\""
-if ! grep -qsF "$LINE" "$HOME/.zprofile"; then
-  printf '\n%s\n' "$LINE" >> "$HOME/.zprofile"
-  note "Added Homebrew to ~/.zprofile so new Terminal windows find it."
-fi
-ok "Homebrew $("$BREW" --version | head -1 | awk '{print $2}')"
-
-# ── 3 · Git and GitHub's tool ────────────────────────────────
-step "3 · git and gh"
-git --version >/dev/null 2>&1 || stop "git isn't working." "Run: xcode-select --install   then click Install in the window that opens, wait for it to finish, and re-run this."
-ok "$(git --version)"
+# ── 2 · GitHub's tool (gh), through Homebrew if it's missing ──
+step "2 · gh (GitHub's tool) and Homebrew"
+find_brew() { BREW=""; for b in /opt/homebrew/bin/brew /usr/local/bin/brew; do [ -x "$b" ] && BREW="$b" && return; done; }
+find_brew
+[ -n "$BREW" ] && eval "$("$BREW" shellenv)"
 if ! command -v gh >/dev/null 2>&1; then
-  note "Installing gh (GitHub's command line tool)..."
+  if [ -z "$BREW" ]; then
+    note "Installing Homebrew first (it installs gh). It asks for your Mac login password: type it and press Return."
+    note "Nothing shows while you type the password. That's normal. It takes 2 to 10 minutes."
+    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)" </dev/tty
+    find_brew
+    [ -n "$BREW" ] || stop "Homebrew didn't finish installing." "Scroll up for the red error. Most often: the password was wrong, or the Mac needs an update (Apple menu → System Settings → General → Software Update)."
+    eval "$("$BREW" shellenv)"
+  fi
+  note "Installing gh..."
   "$BREW" install gh >/dev/null || stop "gh didn't install." "Run: brew install gh   and read the error it shows."
 fi
+if [ -n "$BREW" ]; then
+  LINE="eval \"\$($BREW shellenv)\""
+  if ! grep -qsF "$LINE" "$HOME/.zprofile"; then
+    printf '\n%s\n' "$LINE" >> "$HOME/.zprofile"
+    note "Added Homebrew to ~/.zprofile so new Terminal windows find it."
+  fi
+  ok "Homebrew $("$BREW" --version | head -1 | awk '{print $2}')"
+fi
 ok "gh $(gh --version | head -1 | awk '{print $3}')"
+
+# ── 3 · git ──────────────────────────────────────────────────
+step "3 · git (saves and syncs your work)"
+git --version >/dev/null 2>&1 || stop "git isn't working." "Run: xcode-select --install   then click Install in the window that opens, wait for it to finish, and re-run this."
+ok "$(git --version)"
 
 # ── 4 · GitHub sign-in ───────────────────────────────────────
 step "4 · Your GitHub sign-in"
