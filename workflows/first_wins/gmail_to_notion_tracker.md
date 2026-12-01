@@ -1,6 +1,6 @@
 # Starter: Gmail to Notion tracker
 
-**Goal:** one kind of email you keep losing track of (job applications, orders, client requests,
+**Goal:** one kind of email you keep losing track of (job applications, orders, work requests,
 invoices, bookings) becomes one row each in a Notion database, kept up to date when you ask.
 
 **Inputs:** the Gmail and Notion connectors (`workflows/connect_notion.md`), and what you want tracked.

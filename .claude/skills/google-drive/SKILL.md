@@ -1,6 +1,6 @@
 ---
 name: google-drive
-description: "Load when the owner asks to put a document into Google Drive or find one there: 'put this in Drive', 'save this sheet to my Clients folder', 'make this a Google Doc', 'upload to Drive', 'find my file in Drive', 'edit my Google Sheet'. Drive is NOT a copy of this folder: a document goes up only when asked, into the folder named. Everything runs through the Google Drive, Docs and Sheets connectors; there is no script and no key. Triggers on: Google Drive, Drive, Google Doc, Google Sheet, Google Slides, upload, put it in my folder, share the file."
+description: "Load when the owner asks to put a document into Google Drive or find one there: 'put this in Drive', 'save this sheet to my Work folder', 'make this a Google Doc', 'upload to Drive', 'find my file in Drive', 'edit my Google Sheet'. Drive is NOT a copy of this folder: a document goes up only when asked, into the folder named. Everything runs through the Google Drive, Docs and Sheets connectors; there is no script and no key. Triggers on: Google Drive, Drive, Google Doc, Google Sheet, Google Slides, upload, put it in my folder, share the file."
 ---
 
 # /google-drive

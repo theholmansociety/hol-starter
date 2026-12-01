@@ -17,7 +17,7 @@ real pain beats an interview.
 
    | If they say... | Starter |
    |---|---|
-   | "I lose track of emails about X" (applications, orders, clients, invoices) | `gmail_to_notion_tracker.md` |
+   | "I lose track of emails about X" (applications, orders, work requests, invoices) | `gmail_to_notion_tracker.md` |
    | "My week is a mess", "I forget what's next" | `weekly_plan_page.md` |
    | "My documents are everywhere" | `drive_doc_filer.md` |
 
