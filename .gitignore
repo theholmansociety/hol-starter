@@ -1,0 +1,16 @@
+# Secrets: never committed
+.env
+.env.*
+!.env.example
+.mcp.json
+.claude/settings.local.json
+
+# Scratch
+.tmp/
+
+# Mac and Python clutter
+.DS_Store
+__pycache__/
+*.pyc
+venv/
+.venv/
