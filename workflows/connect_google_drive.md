@@ -10,7 +10,7 @@ if you want them). No keys, no Google Cloud project, no admin rights needed.
 
 ## Steps
 
-1. **In the Claude desktop app:** Settings → Connectors.
+1. **In the Claude desktop app:** Settings → Customize → Connectors.
 2. **Connect each one you want,** signing in with Google and clicking **Allow** each time:
    - **Google Drive:** find, read, create and organize files.
    - **Google Docs** and **Google Sheets:** edit a Doc or Sheet in place after it exists.
@@ -28,7 +28,7 @@ if you want them). No keys, no Google Cloud project, no admin rights needed.
 
 ## Edge cases
 
-- **Claude says it has no Drive tools:** the connector is off for this session. Settings → Connectors,
+- **Claude says it has no Drive tools:** the connector is off for this session. Settings → Customize → Connectors,
   check it's connected, then start a new session.
 - **"Access blocked" at sign-in:** the account is managed by an organization. See the note above.
 

@@ -34,5 +34,5 @@ Setup: `workflows/connect_google_drive.md`.
 - **Never delete in Drive** unless asked for that exact file; trash, never permanent delete.
 - **Never upload secrets:** nothing from `.env`, `.mcp.json` or `.tmp/`.
 - **Working files stay here.** Drafts and data stay in this folder; only the finished document goes up.
-- **No connector tools in the session?** Settings → Connectors, check Google Drive is connected, start
+- **No connector tools in the session?** Settings → Customize → Connectors, check Google Drive is connected, start
   a new session. Never fall back to a script that needs a Google Cloud project.

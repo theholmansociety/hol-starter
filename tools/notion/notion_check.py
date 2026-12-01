@@ -113,7 +113,7 @@ def main():
     status, found = call(token, "POST", "/search", {"page_size": 20})
     results = found.get("results", []) if status == 200 else []
     if not results:
-        print("✗ The integration can see no pages yet. In Notion: open your top page → ••• → Connections → add the integration.")
+        print("✗ The integration can see no pages yet. In Notion: open your top page → ••• → More → Connections → Add connection → pick your integration.")
         return 1
     print(f"✓ It can see {len(results)}{'+' if found.get('has_more') else ''} pages and databases, including:")
     for obj in results[:10]:

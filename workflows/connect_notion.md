@@ -10,7 +10,7 @@ Notion page in a session.
 
 ## Part A · The Notion connector (Claude talks to Notion in a session)
 
-1. **In the Claude desktop app:** Settings → Connectors → Notion → **Connect**. Notion opens in the browser.
+1. **In the Claude desktop app:** Settings → Customize → Connectors → Notion → **Connect**. Notion opens in the browser.
 2. **Approve it** and pick the pages Claude may use (or all of them).
 3. **Check:** start a new session in this folder and ask "List my top-level Notion pages." Claude
    should name them.
@@ -25,8 +25,8 @@ last two (see the notion-page skill).
    - **Capabilities:** Read content, Update content, Insert content. User info: without email.
 2. **Make the top page.** In Notion, create one page that everything Claude builds goes under. You
    name it.
-3. **Share that page with the integration.** On the page: **•••** (top right) → **Connections** →
-   find `Claude` → **Confirm**. Every page under it is shared too.
+3. **Share that page with the integration.** On the page: **•••** (top right) → **More** →
+   **Connections** → **Add connection** → pick `Claude` → **Confirm**. Every page under it is shared too.
 4. **Put the token in `.env`** with the secrets skill. Key: `NOTION_TOKEN`. Copy the **Internal
    Integration Secret** from the integration's Configuration tab and paste it in TextEdit yourself.
 5. **Put the top page's link in `.env`.** Key: `NOTION_ROOT_PAGE`. On the page: **Share** → **Copy

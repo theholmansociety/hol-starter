@@ -34,4 +34,4 @@ real pain beats an interview.
 - **One workflow, finished and working,** before a second.
 - **Their data stays in their accounts.** Nothing from their email or documents goes into this repo,
   only the workflow and tools.
-- **Needs a connector that isn't on?** Say which one and where (Settings → Connectors), then wait.
+- **Needs a connector that isn't on?** Say which one and where (Settings → Customize → Connectors), then wait.
