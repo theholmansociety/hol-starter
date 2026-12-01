@@ -14,7 +14,7 @@ Follow the setup guide you were sent. The short version:
    bash <(curl -fsSL https://raw.githubusercontent.com/theholmansociety/hol-starter/main/setup.sh) yourname
    ```
 
-3. **In the Claude app:** Code → choose the folder `~/yourname-os`.
+3. **In the Claude app:** click </> (Code) at the top left, then pick the folder `~/yourname-os`.
 
 ## What's inside
 

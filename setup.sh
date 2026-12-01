@@ -220,5 +220,5 @@ if [ -z "$GH_OK" ]; then
 else
   printf '\n\033[32m\033[1mAll set.\033[0m\n'
 fi
-printf 'Opening the Claude app now. In it: Code (top) → choose the folder %s, then go back to your guide.\n\n' "~/$REPO"
+printf 'Opening the Claude app now. In it: click </> (Code) at the top left, then pick the folder %s, then go back to your guide.\n\n' "~/$REPO"
 [ -n "$HOL_SETUP_NO_OPEN" ] || open -a Claude >/dev/null 2>&1 || true
