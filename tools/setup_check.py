@@ -5,7 +5,7 @@ Usage (from the folder root, or ask Claude for /setup-check):
     python3 tools/setup_check.py
 
 Checks what a script can see on this Mac: the folder and GitHub, the GitHub sign-in, the key
-guard, the private .env, Notion, Python and the Claude app. The Claude app's connectors (Notion,
+guard, the private .env, Notion, Python, the browser tool and the Claude app. The Claude app's connectors (Notion,
 Gmail, Calendar, Drive) are checked by Claude itself in the setup-check skill.
 Never prints a key or token. Standard library only. Exit 0 = nothing broken.
 """
@@ -130,6 +130,21 @@ def check_python():
     add("✓", "Python", "runs the small tools (" + sys.version.split()[0] + ")")
 
 
+def check_browser():
+    """The Playwright browser plugin: switched on here, with Node to run it and Chrome to drive."""
+    settings = os.path.join(ROOT, ".claude", "settings.json")
+    with open(settings) as f:
+        on = "playwright@" in f.read()
+    if not tool("npx"):
+        add("✗", "Browser tool (Playwright)", "Node isn't installed, so it can't start", "Re-run the Mac setup: bash setup.sh")
+    elif not on:
+        add("○", "Browser tool (Playwright)", "not switched on in this folder", "Ask Claude to add the playwright plugin to .claude/settings.json")
+    elif not (os.path.isdir("/Applications/Google Chrome.app") or os.path.isdir(os.path.expanduser("~/Applications/Google Chrome.app"))):
+        add("○", "Browser tool (Playwright)", "Google Chrome isn't installed", "Download it from google.com/chrome")
+    else:
+        add("✓", "Browser tool (Playwright)", "Node, Chrome and the plugin are in place")
+
+
 def check_app():
     if os.path.isdir("/Applications/Claude.app") or os.path.isdir(os.path.expanduser("~/Applications/Claude.app")):
         add("✓", "Claude app", "installed")
@@ -138,7 +153,7 @@ def check_app():
 
 
 def main():
-    for fn in (check_app, check_github, check_folder, check_guard, check_env, check_python, check_notion):
+    for fn in (check_app, check_github, check_folder, check_guard, check_env, check_python, check_browser, check_notion):
         try:
             fn()
         except Exception as e:  # one broken check never hides the others

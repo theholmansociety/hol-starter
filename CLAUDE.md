@@ -43,6 +43,14 @@ that are each 90% right only succeed together 59% of the time, so anything repea
 - Deleting anything outside `.tmp/`.
 - When you're not sure what I meant. Ask once, then go.
 
+## Websites
+
+- **Playwright is Claude's own browser** (a plugin switched on in `.claude/settings.json`). Use it for
+  a site with no connector: reading pages, checking my website, pulling numbers I'd otherwise copy by hand.
+- **It runs its own copy of Chrome,** never my open windows. When a site needs my login, I sign in
+  myself in the window it opens; never type my password for me.
+- **Ask me before submitting any form,** buying, booking, posting or sending anything on a website.
+
 ## Secrets and keys
 
 - **Keys, tokens and passwords live only in `.env`.** It is never committed and Claude never reads it.

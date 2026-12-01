@@ -7,7 +7,8 @@
 #   bash ~/yourname-os/setup.sh
 #
 # It checks, in order: macOS, GitHub's tool (gh, via Homebrew if missing), git, your GitHub sign-in, your git name,
-# your private folder (~/yourname-os, made from the starter), your .env file, Python, the Claude app.
+# your private folder (~/yourname-os, made from the starter), your .env file, Python, Node and Chrome
+# (for the Playwright browser tool), the Claude app.
 # Safe to re-run: anything already done is skipped. It never prints a password or token.
 # Written for macOS's built-in bash 3.2.
 
@@ -44,26 +45,32 @@ DIR="$HOME/$REPO"
 # ── 2 · GitHub's tool (gh), through Homebrew if it's missing ──
 step "2 · gh (GitHub's tool) and Homebrew"
 find_brew() { BREW=""; for b in /opt/homebrew/bin/brew /usr/local/bin/brew; do [ -x "$b" ] && BREW="$b" && return; done; }
-find_brew
-[ -n "$BREW" ] && eval "$("$BREW" shellenv)"
-if ! command -v gh >/dev/null 2>&1; then
-  if [ -z "$BREW" ]; then
-    note "Installing Homebrew first (it installs gh). It asks for your Mac login password: type it and press Return."
-    note "Nothing shows while you type the password. That's normal. It takes 2 to 10 minutes."
-    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)" </dev/tty
-    find_brew
-    [ -n "$BREW" ] || stop "Homebrew didn't finish installing." "Scroll up for the red error. Most often: the password was wrong, or the Mac needs an update (Apple menu → System Settings → General → Software Update)."
-    eval "$("$BREW" shellenv)"
-  fi
-  note "Installing gh..."
-  "$BREW" install gh >/dev/null || stop "gh didn't install." "Run: brew install gh   and read the error it shows."
-fi
-if [ -n "$BREW" ]; then
+ensure_brew() {
+  [ -n "$BREW" ] && return
+  note "Installing Homebrew first (it installs the other tools). It asks for your Mac login password: type it and press Return."
+  note "Nothing shows while you type the password. That's normal. It takes 2 to 10 minutes."
+  /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)" </dev/tty
+  find_brew
+  [ -n "$BREW" ] || stop "Homebrew didn't finish installing." "Scroll up for the red error. Most often: the password was wrong, or the Mac needs an update (Apple menu → System Settings → General → Software Update)."
+  eval "$("$BREW" shellenv)"
+  remember_brew
+}
+remember_brew() {
   LINE="eval \"\$($BREW shellenv)\""
   if ! grep -qsF "$LINE" "$HOME/.zprofile"; then
     printf '\n%s\n' "$LINE" >> "$HOME/.zprofile"
     note "Added Homebrew to ~/.zprofile so new Terminal windows find it."
   fi
+}
+find_brew
+[ -n "$BREW" ] && eval "$("$BREW" shellenv)"
+if ! command -v gh >/dev/null 2>&1; then
+  ensure_brew
+  note "Installing gh..."
+  "$BREW" install gh >/dev/null || stop "gh didn't install." "Run: brew install gh   and read the error it shows."
+fi
+if [ -n "$BREW" ]; then
+  remember_brew
   ok "Homebrew $("$BREW" --version | head -1 | awk '{print $2}')"
 fi
 ok "gh $(gh --version | head -1 | awk '{print $3}')"
@@ -137,8 +144,23 @@ else
   stop "python3 isn't working." "Run: xcode-select --install   then re-run this."
 fi
 
-# ── 8 · The Claude app ───────────────────────────────────────
-step "8 · The Claude app"
+# ── 8 · Node and Chrome, for the browser tool (Playwright) ───
+step "8 · Node and Chrome (let Claude use websites)"
+if ! command -v npx >/dev/null 2>&1; then
+  ensure_brew
+  note "Installing Node (runs the browser tool)..."
+  "$BREW" install node >/dev/null || stop "Node didn't install." "Run: brew install node   and read the error it shows."
+fi
+ok "Node $(node --version 2>/dev/null)"
+if [ -d "/Applications/Google Chrome.app" ] || [ -d "$HOME/Applications/Google Chrome.app" ]; then
+  ok "Google Chrome is installed (the browser tool drives its own copy, never your windows)"
+else
+  printf '  \033[90m○\033[0m %s\n' "Google Chrome isn't installed. The browser tool needs it."
+  note "Download it from google.com/chrome and drag it to Applications. Everything else works without it."
+fi
+
+# ── 9 · The Claude app ───────────────────────────────────────
+step "9 · The Claude app"
 if [ -d "/Applications/Claude.app" ] || [ -d "$HOME/Applications/Claude.app" ]; then
   ok "Claude is installed"
 else

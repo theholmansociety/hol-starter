@@ -26,8 +26,10 @@ quote what comes back (no email subjects, no event names, no file names): counts
 | Gmail | search the inbox, 1 result | a message comes back |
 | Google Calendar | list the next event | the call answers (an empty calendar is still ✓) |
 | Google Drive | search for any file, 1 result | the call answers |
+| Playwright browser | open https://example.com and read the page title | the title reads "Example Domain" |
 
 - **No tools for one in this session:** ○ "not connected", fix: Claude app → Settings → Connectors → Connect, then a new session.
+  For Playwright the fix is: quit and reopen the Claude app, open this folder, and accept the plugin when asked.
 - **The call errors:** ✗ with the error in plain words, fix: Settings → Connectors → that connector → reconnect.
 
 ## 3 · Show the result
