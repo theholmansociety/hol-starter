@@ -143,7 +143,7 @@ if [ -d "/Applications/Claude.app" ] || [ -d "$HOME/Applications/Claude.app" ]; 
   ok "Claude is installed"
 else
   bad "The Claude app isn't installed yet."
-  note "Download it from claude.ai/download, drag it to Applications, open it and sign in."
+  note "Download it from claude.com/download, drag it to Applications, open it and sign in."
   note "Then re-run this to finish the check."
   exit 1
 fi

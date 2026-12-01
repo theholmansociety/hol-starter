@@ -7,7 +7,7 @@ only you can see. Made from The HolMan Society's starter.
 
 Follow the setup guide you were sent. The short version:
 
-1. **Install the Claude app** (claude.ai/download) and sign in.
+1. **Install the Claude app** (claude.com/download) and sign in.
 2. **In Terminal, paste** (put your first name at the end):
 
    ```bash
