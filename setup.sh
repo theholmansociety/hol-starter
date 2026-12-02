@@ -156,7 +156,7 @@ elif [ -z "$GH_OK" ]; then
   [ -f "$DIR/CLAUDE.md" ] || stop "The starter downloaded empty." "Re-run in a minute."
   # A stand-in name for saved work until GitHub sets the real one (removed when the folder goes on GitHub).
   [ -n "$(git config --global user.name)" ] || git -C "$DIR" config user.name "$NAME"
-  [ -n "$(git config --global user.email)" ] || git -C "$DIR" config user.email "$NAME@this-mac.local"
+  [ -n "$(git config --global user.email)" ] || git -C "$DIR" config user.email "$NAME@example.com"
   git -C "$DIR" add -A >/dev/null 2>&1 && git -C "$DIR" commit -q -m "Start from the Hol starter" >/dev/null 2>&1
   ok "~/$REPO is ready on this Mac (it goes on GitHub when you re-run without --later-github)"
 else
